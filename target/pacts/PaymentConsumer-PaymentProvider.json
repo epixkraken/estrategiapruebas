@@ -1,0 +1,58 @@
+{
+  "consumer": {
+    "name": "PaymentConsumer"
+  },
+  "interactions": [
+    {
+      "description": "a valid authorization request",
+      "key": "86bbd87d",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "payment system is available"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "accountId": "12345",
+            "amount": 50.00
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "method": "POST",
+        "path": "/payments/authorize"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "status": "AUTHORIZED",
+            "transactionId": "abc-123"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "status": 200
+      },
+      "transport": "https",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.8"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "PaymentProvider"
+  }
+}
